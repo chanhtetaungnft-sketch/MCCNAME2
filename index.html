@@ -6,157 +6,172 @@
 <title>MCC MDR Rate Lookup</title>
 
 <style>
-:root {
-    --glass: rgba(255,255,255,0.75);
-    --border: rgba(0,0,0,0.08);
-    --text: #1f2937;
-    --subtext: #6b7280;
-    --accent: #007aff;
+:root{
+  --glass: rgba(255,255,255,0.35);
+  --border: rgba(255,255,255,0.6);
+  --text: #1e293b;
+  --accent: #6366f1;
 }
 
-/* 🌄 Wallpaper Background */
-body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-    background: url('https://wallpapercave.com/w/uwp4709187') no-repeat center/cover;
-    color: var(--text);
+/* 🌄 Background */
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:url('https://4kwallpapers.com/images/walls/thumbs_3t/3797.jpg') no-repeat center/cover;
 }
 
-/* 🌫 Glass overlay */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    backdrop-filter: blur(18px);
-    background: rgba(255,255,255,0.4);
-    z-index: -1;
+/* 🌫 Blur overlay */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  backdrop-filter: blur(25px);
+  background: rgba(120,120,255,0.15);
 }
 
 /* 📦 Container */
-.container {
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 25px;
-    border-radius: 20px;
-    background: var(--glass);
-    backdrop-filter: blur(25px);
-    border: 1px solid var(--border);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+.container{
+  position:relative;
+  max-width:1200px;
+  margin:40px auto;
+  padding:30px;
+  border-radius:24px;
+  background:var(--glass);
+  border:1px solid var(--border);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow:0 25px 60px rgba(0,0,0,0.25);
 }
 
-/* 🧾 Header */
-.header {
-    text-align: center;
-    margin-bottom: 20px;
+/* 🧾 Title */
+.header{
+  text-align:center;
+  margin-bottom:20px;
+}
+.header h1{
+  margin:0;
+  font-size:28px;
+  font-weight:700;
+  color:#111827;
+  text-shadow:0 2px 8px rgba(255,255,255,0.6);
 }
 
-/* 🔍 Search */
-.search-box {
-    width: 100%;
-    padding: 14px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,0.9);
-    outline: none;
-    margin-bottom: 20px;
-    transition: 0.25s;
+/* 🔍 Search Center */
+.search-wrapper{
+  display:flex;
+  justify-content:center;
+  margin-bottom:25px;
 }
 
-.search-box:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(0,122,255,0.15);
+.search-box{
+  width:60%;
+  max-width:500px;
+  padding:14px 20px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.5);
+  backdrop-filter:blur(12px);
+  outline:none;
+  font-size:15px;
+  transition:0.3s;
+}
+
+.search-box:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 12px rgba(99,102,241,0.5);
 }
 
 /* 📊 Table */
-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 10px;
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0 14px;
 }
 
-/* 🔥 Header Bold */
-th {
-    text-align: left;
-    padding: 12px;
-    font-weight: 700;
-    color: #111827;
+th{
+  text-align:left;
+  padding:12px;
+  font-weight:bold;
+  color:#111827;
 }
 
-/* 🌟 Row */
-td {
-    padding: 16px;
-    background: rgba(255,255,255,0.9);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    transition: all 0.25s ease;
+/* Glass row */
+td{
+  padding:16px;
+  background:rgba(255,255,255,0.55);
+  backdrop-filter:blur(12px);
+  transition:all 0.3s ease;
 }
 
-/* Rounded corners */
-tr td:first-child {
-    border-radius: 14px 0 0 14px;
+/* Rounded row */
+tr td:first-child{
+  border-radius:14px 0 0 14px;
 }
-tr td:last-child {
-    border-radius: 0 14px 14px 0;
-}
-
-/* 🚀 Hover Lift */
-tr:hover td {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-    background: #ffffff;
+tr td:last-child{
+  border-radius:0 14px 14px 0;
 }
 
-/* 🏷 MCC Tag */
-.mcc-tag {
-    background: rgba(0,122,255,0.1);
-    color: var(--accent);
-    padding: 4px 8px;
-    border-radius: 6px;
-    font-weight: 600;
+/* 🚀 Hover floating */
+tr:hover td{
+  transform:translateY(-8px) scale(1.02);
+  background:rgba(255,255,255,0.9);
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
 }
 
-/* 💲 Rates */
-.rate {
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-weight: 600;
+/* MCC Tag */
+.mcc-tag{
+  background:rgba(99,102,241,0.15);
+  color:#4f46e5;
+  padding:5px 10px;
+  border-radius:8px;
+  font-weight:bold;
 }
 
-.std-rate { background: #e6f4ea; color: #1b5e20; }
-.hod-rate { background: #fdecea; color: #b71c1c; }
-.cs-rate  { background: #fff8e1; color: #8d6e00; }
-
-small {
-    color: var(--subtext);
+/* Rates */
+.rate{
+  padding:6px 10px;
+  border-radius:8px;
+  font-weight:bold;
 }
+
+.std-rate{background:#dcfce7;color:#166534;}
+.hod-rate{background:#fee2e2;color:#991b1b;}
+.cs-rate{background:#fef9c3;color:#854d0e;}
+
+small{color:#475569;}
 </style>
 </head>
 
 <body>
 
 <div class="container">
-    <div class="header">
-        <h2>MCC & MDR Rate Search</h2>
-    </div>
 
-    <input type="text" id="searchInput" class="search-box" placeholder="Search...">
+  <!-- ✅ Title -->
+  <div class="header">
+    <h1>MCC & MDR Rate Lookup</h1>
+  </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>MCC Code</th>
-                <th>MCC Name & Description</th>
-                <th>Standard</th>
-                <th>HOD</th>
-                <th>Cost Sharing</th>
-            </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-    </table>
+  <!-- ✅ Center Search -->
+  <div class="search-wrapper">
+    <input type="text" id="searchInput" class="search-box" placeholder="Search MCC Code, Name, Type...">
+  </div>
+
+  <!-- Table -->
+  <table>
+    <thead>
+      <tr>
+        <th><b>MCC Code</b></th>
+        <th><b>Description</b></th>
+        <th><b>Standard</b></th>
+        <th><b>HOD</b></th>
+        <th><b>Cost Sharing</b></th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
 </div>
 
 <script>
-// ---------- Table Data ----------
 const rawData = [
 {
     "c": "1520",
@@ -835,39 +850,37 @@ const rawData = [
   }
 ];
 
-const formatPercent = (val) => {
-    if (val === 0) return "0%";
-    return (val * 100).toFixed(2).replace(/\.00$/, '') + "%";
-};
+const formatPercent = v => v===0?"0%":(v*100).toFixed(2).replace(/\.00$/,'')+"%";
 
-function displayData(data) {
-    const tbody = document.getElementById('tableBody');
-    tbody.innerHTML = "";
-    data.forEach(item => {
-        tbody.innerHTML += `
-        <tr>
-            <td><span class="mcc-tag">${item.c}</span></td>
-            <td>
-                <strong>${item.n}</strong><br>
-                <small>${item.add}</small>
-                <div style="font-size:12px; color:#9ca3af;">Type: ${item.type}</div>
-            </td>
-            <td><span class="rate std-rate">${formatPercent(item.s)}</span></td>
-            <td><span class="rate hod-rate">${item.h === 0 ? '-' : formatPercent(item.h)}</span></td>
-            <td><span class="rate cs-rate">${formatPercent(item.cs)}</span></td>
-        </tr>`;
-    });
+function displayData(data){
+  const tbody=document.getElementById("tableBody");
+  tbody.innerHTML="";
+  data.forEach(i=>{
+    tbody.innerHTML+=`
+    <tr>
+      <td><span class="mcc-tag">${i.c}</span></td>
+      <td>
+        <strong>${i.n}</strong><br>
+        <small>${i.add}</small>
+        <div style="font-size:12px;">Type: ${i.type}</div>
+      </td>
+      <td><span class="rate std-rate">${formatPercent(i.s)}</span></td>
+      <td><span class="rate hod-rate">${i.h===0?"-":formatPercent(i.h)}</span></td>
+      <td><span class="rate cs-rate">${formatPercent(i.cs)}</span></td>
+    </tr>`;
+  });
 }
 
-document.getElementById('searchInput').addEventListener('input', (e) => {
-    const term = e.target.value.toLowerCase();
-    const filtered = rawData.filter(i => 
-        i.c.includes(term) || 
-        i.n.toLowerCase().includes(term) || 
-        i.add.toLowerCase().includes(term) ||
-        i.type.toLowerCase().includes(term)
-    );
-    displayData(filtered);
+/* ✅ FIXED SEARCH */
+document.getElementById("searchInput").addEventListener("input",e=>{
+  const term=e.target.value.toLowerCase();
+  const filtered=rawData.filter(i =>
+    i.c.includes(term) ||
+    i.n.toLowerCase().includes(term) ||
+    i.add.toLowerCase().includes(term) ||
+    i.type.toLowerCase().includes(term)
+  );
+  displayData(filtered);
 });
 
 displayData(rawData);
